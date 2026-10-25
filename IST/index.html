@@ -24,8 +24,78 @@
         li { margin-bottom: 8px; color: #aaa; }
         strong { color: #fff; }
         
-        .btn { display: inline-block; background: #333; border: 1px solid #444; padding: 10px 20px; border-radius: 6px; font-weight: bold; color: #4caf50; text-decoration: none; margin-top: 10px; transition: background 0.2s, color 0.2s; }
+        .btn { display: inline-block; background: #333; border: 1px solid #444; padding: 10px 20px; border-radius: 6px; font-weight: bold; color: #4caf50; text-decoration: none; margin-top: 10px; transition: background 0.2s, color 0.2s; cursor: pointer; }
         .btn:hover { background: #4caf50; color: #121212; border-color: #4caf50; }
+
+        /* Modal Popup Styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-card {
+            background: #1e1e1e;
+            border: 1px solid #444;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 480px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            animation: fadeIn 0.2s ease-in-out;
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+            padding-bottom: 12px;
+            margin-bottom: 15px;
+        }
+        .modal-header h3 { margin: 0; color: #fff; font-size: 1.25rem; }
+        .close-btn { background: none; border: none; color: #888; font-size: 1.5rem; cursor: pointer; }
+        .close-btn:hover { color: #fff; }
+        
+        /* Scrollable container for version list */
+        .modal-body {
+            max-height: 350px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+        .modal-body::-webkit-scrollbar {
+            width: 6px;
+        }
+        .modal-body::-webkit-scrollbar-thumb {
+            background: #444;
+            border-radius: 3px;
+        }
+
+        .version-option {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #121212;
+            border: 1px solid #333;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            text-decoration: none;
+            color: inherit;
+            transition: border-color 0.2s;
+        }
+        .version-option:hover { border-color: #4caf50; }
+        .version-info span { display: block; }
+        .version-name { font-weight: bold; color: #fff; }
+        .version-desc { font-size: 0.85rem; color: #888; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
     </style>
 </head>
 <body>
@@ -41,9 +111,9 @@
         <p style="color: #aaa; margin-top: 0;">Run these commands directly via your command prompt to initialize the environment setup:</p>
         <div class="terminal-box">
             curl -L github.com/stefi9/ist/releases/latest/download/ist.zip -o ist.zip<br>
-            tar -xf ist.zip
+            powershell -Command "Expand-Archive -Path ist.zip -DestinationPath . -Force"<br>
         </div>
-        <a href="https://github.com/stefi9/ist/releases/latest/download/ist.zip" class="btn" target="_blank">Download IST from here →</a>
+        <a class="btn" onclick="openModal()">Download IST from here →</a>
     </div>
 
     <div class="section">
@@ -61,6 +131,146 @@
         <p style="color: #aaa;"><strong>Major v2.0 Roadmap (August):</strong> Full transition to native script modules and cross-platform architecture variants (.sh / .ps1).</p>
         <a href="https://github.com/Stefi9/IST" class="btn" target="_blank">View GitHub Repository →</a>
     </div>
+
+    <!-- Download Modal Overlay -->
+    <div id="downloadModal" class="modal-overlay" onclick="handleOutsideClick(event)">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Select IST Version</h3>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                
+                <!-- Version 2.0 Button -->
+                <a href="https://github.com/stefi9/ist/releases/download/v2.0/ist.zip" class="version-option" target="_blank">
+                    <div class="version-info">
+                        <span class="version-name">v2.0 (Latest Release)</span>
+                        <span class="version-desc">Cross-platform architecture variant</span>
+                    </div>
+                    <span style="color: #4caf50; font-weight: bold;">Download ↓</span>
+                </a>
+
+                <!-- Version 1.9 Button -->
+                <a href="https://github.com/stefi9/ist/releases/download/v1.9/ist.zip" class="version-option" target="_blank">
+                    <div class="version-info">
+                        <span class="version-name">v1.9</span>
+                        <span class="version-desc">Local Appdata installer subsystem</span>
+                    </div>
+                    <span style="color: #888; font-weight: bold;">Download ↓</span>
+                </a>
+
+                <!-- Version 1.8 Button -->
+                <a href="https://github.com/stefi9/ist/releases/download/v1.8/ist.zip" class="version-option" target="_blank">
+                    <div class="version-info">
+                        <span class="version-name">v1.8</span>
+                        <span class="version-desc">Socket reset stability updates</span>
+                    </div>
+                    <span style="color: #888; font-weight: bold;">Download ↓</span>
+                </a>
+
+                <!-- Version 1.7 Button -->
+                <a href="https://github.com/stefi9/ist/releases/download/v1.7/ist.zip" class="version-option" target="_blank">
+                    <div class="version-info">
+                        <span class="version-name">v1.7</span>
+                        <span class="version-desc">Enhanced DNS resolution checker</span>
+                    </div>
+                    <span style="color: #888; font-weight: bold;">Download ↓</span>
+                </a>
+
+                <!-- Version 1.6 Button -->
+                <a href="https://github.com/stefi9/ist/releases/download/v1.6/ist.zip" class="version-option" target="_blank">
+                    <div class="version-info">
+                        <span class="version-name">v1.6</span>
+                        <span class="version-desc">Added batch installer automation</span>
+                    </div>
+                    <span style="color: #888; font-weight: bold;">Download ↓</span>
+                </a>
+
+                <!-- Version 1.5 Button -->
+                <a href="https://github.com/stefi9/ist/releases/download/v1.5/ist.zip" class="version-option" target="_blank">
+                    <div class="version-info">
+                        <span class="version-name">v1.5</span>
+                        <span class="version-desc">Network interface status diagnostics</span>
+                    </div>
+                    <span style="color: #888; font-weight: bold;">Download ↓</span>
+                </a>
+
+                <!-- Version 1.4 Button -->
+                <a href="https://github.com/stefi9/ist/releases/download/v1.4/ist.zip" class="version-option" target="_blank">
+                    <div class="version-info">
+                        <span class="version-name">v1.4</span>
+                        <span class="version-desc">Initial cache flushing utility</span>
+                    </div>
+                    <span style="color: #888; font-weight: bold;">Download ↓</span>
+                </a>
+
+                <!-- Version 1.3 Button -->
+                <a href="https://github.com/stefi9/ist/releases/download/v1.3/ist.zip" class="version-option" target="_blank">
+                    <div class="version-info">
+                        <span class="version-name">v1.3</span>
+                        <span class="version-desc">Performance and logging patch</span>
+                    </div>
+                    <span style="color: #888; font-weight: bold;">Download ↓</span>
+                </a>
+
+                <!-- Version 1.2.1 Button -->
+                <a href="https://github.com/Stefi9/IST/releases/download/1.2.1/ist.zip" class="version-option" target="_blank">
+                    <div class="version-info">
+                        <span class="version-name">v1.2.1</span>
+                        <span class="version-desc">Bug fixes and performance improvements</span>
+                    </div>
+                    <span style="color: #888; font-weight: bold;">Download ↓</span>
+                </a>
+
+                <!-- Version 1.2 Button -->
+                <a href="https://github.com/Stefi9/IST/releases/download/1.2/ist.zip" class="version-option" target="_blank">
+                    <div class="version-info">
+                        <span class="version-name">v1.2</span>
+                        <span class="version-desc">Expanded routing health checks</span>
+                    </div>
+                    <span style="color: #888; font-weight: bold;">Download ↓</span>
+                </a>
+
+                <!-- Version 1.1 Button -->
+                <a href="https://github.com/Stefi9/IST/releases/download/internet/IST.zip" class="version-option" target="_blank">
+                    <div class="version-info">
+                        <span class="version-name">v1.1</span>
+                        <span class="version-desc">Bug fixes and error handling improvements</span>
+                    </div>
+                    <span style="color: #888; font-weight: bold;">Download ↓</span>
+                </a>
+
+                <!-- Version 1.0 Button -->
+                <a href="https://github.com/Stefi9/IST/releases/download/1.0/IST.zip" class="version-option" target="_blank">
+                    <div class="version-info">
+                        <span class="version-name">v1.0 (Initial Release)</span>
+                        <span class="version-desc">First public release of IST</span>
+                    </div>
+                    <span style="color: #888; font-weight: bold;">Download ↓</span>
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript to Handle Modal Actions -->
+    <script>
+        const modal = document.getElementById('downloadModal');
+
+        function openModal() {
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        function handleOutsideClick(event) {
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
 
 </body>
 </html>
