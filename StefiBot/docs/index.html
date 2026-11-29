@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#090d16">
+    <meta name="description" content="Official Stefi-Bot v1.9 documentation. Learn about role management, talk-back, community assistance, and bot updates for The Windows 7 Network.">
+
+    <title>Stefi-Bot Docs | Stefi9.GitHub.io</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            900: '#312e81'
+                        },
+                        cyanAccent: '#06b6d4',
+                        violetAccent: '#8b5cf6'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'Monaco', 'monospace']
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 6s cubic-bezier(0.16,1,0.3,1) infinite',
+                        'float': 'float 8s ease-in-out infinite'
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': {
+                                transform: 'translateY(0px) scale(1)'
+                            },
+                            '50%': {
+                                transform: 'translateY(-16px) scale(1.04)'
+                            }
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #090d16;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(17, 24, 39, .65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255,255,255,.08);
+            box-shadow: 0 20px 50px rgba(0,0,0,.35);
+        }
+
+        .glass-nav {
+            background: rgba(9,13,22,.88);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,.08);
+        }
+
+        .text-gradient {
+            background: linear-gradient(
+                135deg,
+                #a5b4fc 0%,
+                #6366f1 50%,
+                #06b6d4 100%
+            );
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .text-gradient-cyan {
+            background: linear-gradient(
+                135deg,
+                #38bdf8 0%,
+                #818cf8 100%
+            );
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .scroll-fade {
+            opacity: 0;
+            transform: translateY(24px) scale(.99);
+            filter: blur(5px);
+            transition:
+                opacity .75s cubic-bezier(.16,1,.3,1),
+                transform .75s cubic-bezier(.16,1,.3,1),
+                filter .75s cubic-bezier(.16,1,.3,1);
+        }
+
+        .scroll-fade.is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            filter: blur(0);
+        }
+
+        .scroll-fade.fade-out {
+            opacity: .12;
+            transform: translateY(-18px) scale(.98);
+            filter: blur(3px);
+        }
+
+        .command-card {
+            transition: all .3s ease;
+        }
+
+        .command-card:hover {
+            border-color: rgba(99,102,241,.45);
+            transform: translateY(-3px);
+        }
+
+        .anchor-section {
+            scroll-margin-top: 100px;
+        }
+
+        .nav-link {
+            transition: color .2s ease;
+        }
+
+        .nav-link:hover {
+            color: #67e8f9;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #090d16;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #1f293d;
+            border-radius: 4px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+
+            .scroll-fade {
+                opacity: 1;
+                transform: none;
+                filter: none;
+            }
+        }
+    </style>
+</head>
+
+<body class="selection:bg-brand-500 selection:text-white">
+
+    <!-- Background -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden"
+         aria-hidden="true">
+
+        <div class="absolute -top-40 -left-40 w-96 h-96
+                    bg-brand-600/20 rounded-full blur-3xl
+                    animate-pulse-slow"></div>
+
+        <div class="absolute top-1/3 -right-40 w-[30rem] h-[30rem]
+                    bg-violetAccent/15 rounded-full blur-3xl
+                    animate-float"></div>
+
+        <div class="absolute -bottom-40 left-1/3 w-[35rem] h-[35rem]
+                    bg-cyanAccent/15 rounded-full blur-3xl
+                    animate-pulse-slow"></div>
+
+        <div class="absolute inset-0
+                    bg-[linear-gradient(to_right,#1f293710_1px,transparent_1px),linear-gradient(to_bottom,#1f293710_1px,transparent_1px)]
+                    bg-[size:4rem_4rem]
+                    [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]">
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="fixed top-0 left-0 w-full z-50 glass-nav">
+
+        <div class="max-w-7xl mx-auto px-5 sm:px-6
+                    min-h-20 flex items-center justify-between gap-5">
+
+            <a href="../../index.html"
+               class="flex items-center gap-3 group shrink-0"
+               aria-label="Back to homepage">
+
+                <span class="w-10 h-10 rounded-xl
+                             bg-gradient-to-tr from-brand-600 to-cyanAccent
+                             flex items-center justify-center
+                             font-mono font-bold text-lg text-white
+                             shadow-lg group-hover:scale-105
+                             transition-transform">
+                    S
+                </span>
+
+                <span class="font-mono font-bold text-base sm:text-lg
+                             tracking-wider text-gray-100">
+
+                    <span class="text-brand-400">
+                        stefi9.github.io
+                    </span>
+
+                </span>
+            </a>
+
+            <nav aria-label="Documentation navigation"
+                 class="flex items-center gap-4 sm:gap-7
+                        overflow-x-auto text-xs sm:text-sm
+                        font-medium text-gray-300 whitespace-nowrap">
+
+                <a href="#overview" class="nav-link">Overview</a>
+                <a href="#commands" class="nav-link">Commands</a>
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#changelog" class="nav-link">Changelog</a>
+
+                <a href="../../index.html"
+                   class="hidden sm:inline-flex px-4 py-2
+                          rounded-full bg-brand-600/80
+                          hover:bg-brand-500 text-white
+                          transition-colors">
+                    Home
+                </a>
+
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="relative z-10 pt-20">
+
+        <!-- Overview -->
+        <section id="overview"
+                 class="min-h-[72vh] flex items-center justify-center
+                        px-6 py-20 relative anchor-section">
+
+            <div class="max-w-5xl mx-auto text-center scroll-fade">
+
+                <div class="inline-flex items-center gap-2
+                            px-4 py-2 rounded-full glass-card
+                            text-xs font-mono text-cyan-300 mb-8
+                            border border-cyan-500/30">
+
+                    <span class="w-2.5 h-2.5 rounded-full
+                                 bg-cyan-400 animate-ping"></span>
+
+                    <span>
+                        THE WINDOWS 7 NETWORK • OFFICIAL DOCUMENTATION
+                    </span>
+
+                </div>
+
+                <h1 class="text-5xl sm:text-7xl lg:text-8xl
+                           font-extrabold tracking-tight mb-6">
+
+                    Stefi-Bot
+                    <span class="text-gradient">Docs</span>
+
+                </h1>
+
+                <p class="text-xl sm:text-2xl text-gray-300
+                          font-light mb-8 max-w-3xl mx-auto
+                          leading-relaxed">
+
+                    Your community assistant for The Windows 7 Network.
+                    Explore its features, role management, and interactive
+                    socializing system.
+
+                </p>
+
+                <div class="inline-flex items-center gap-3
+                            bg-gray-900/70 border border-gray-800
+                            rounded-xl px-5 py-3 mb-8 font-mono">
+
+                    <span class="text-gray-400">Current version:</span>
+
+                    <span class="text-cyan-300 font-bold">
+                        v1.9
+                    </span>
+
+                </div>
+
+                <div class="flex flex-wrap items-center
+                            justify-center gap-4">
+
+                    <a href="#features"
+                       class="px-7 py-3.5 rounded-xl
+                              bg-gradient-to-r from-brand-600 to-cyanAccent
+                              text-white font-semibold shadow-lg
+                              hover:scale-[1.02] transition-transform
+                              flex items-center gap-3">
+
+                        <i class="fa-solid fa-rocket"></i>
+                        Explore Features
+
+                    </a>
+
+                    <a href="#commands"
+                       class="px-7 py-3.5 rounded-xl glass-card
+                              text-white font-semibold
+                              hover:border-cyan-500/40 transition-colors
+                              flex items-center gap-3">
+
+                        <i class="fa-solid fa-terminal"></i>
+                        Commands
+
+                    </a>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Introduction Cards -->
+        <section class="px-6 pb-16">
+
+            <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-5">
+
+                <article class="glass-card rounded-2xl p-6 scroll-fade">
+
+                    <div class="w-11 h-11 rounded-xl
+                                bg-brand-500/20 text-brand-300
+                                flex items-center justify-center
+                                text-xl mb-4">
+
+                        <i class="fa-solid fa-server"></i>
+
+                    </div>
+
+                    <h2 class="text-lg font-bold text-white mb-2">
+                        Community Assistant
+                    </h2>
+
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Stefi-Bot helps members navigate The Windows 7
+                        Network and understand the community.
+                    </p>
+
+                </article>
+
+                <article class="glass-card rounded-2xl p-6 scroll-fade">
+
+                    <div class="w-11 h-11 rounded-xl
+                                bg-cyan-500/20 text-cyan-300
+                                flex items-center justify-center
+                                text-xl mb-4">
+
+                        <i class="fa-solid fa-comments"></i>
+
+                    </div>
+
+                    <h2 class="text-lg font-bold text-white mb-2">
+                        Interactive Talk-back
+                    </h2>
+
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Ask questions about documentation, server
+                        activities, and community-related topics.
+                    </p>
+
+                </article>
+
+                <article class="glass-card rounded-2xl p-6 scroll-fade">
+
+                    <div class="w-11 h-11 rounded-xl
+                                bg-violet-500/20 text-violet-300
+                                flex items-center justify-center
+                                text-xl mb-4">
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                    </div>
+
+                    <h2 class="text-lg font-bold text-white mb-2">
+                        Role Management
+                    </h2>
+
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Stefi-Bot v1.9 introduces role management,
+                        expanding its server-management capabilities.
+                    </p>
+
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Commands -->
+        <section id="commands"
+                 class="py-20 px-6
+                        bg-gradient-to-b from-transparent
+                        via-gray-950/50 to-transparent
+                        anchor-section">
+
+        <section id="commands" class="py-20 px-6 bg-gradient-to-b from-transparent via-gray-950/50 to-transparent anchor-section">
+            <div class="max-w-6xl mx-auto">
+                <div class="max-w-2xl mb-12 scroll-fade">
+                    <div class="inline-flex items-center gap-2 text-cyan-400 font-mono text-sm uppercase tracking-wider mb-3"><i class="fa-solid fa-code"></i> Command Reference</div>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">All available commands to Stefi-Bot.</h2>
+                    <p class="text-gray-400 mt-4 leading-relaxed">Run slash commands with <code class="text-cyan-300">/</code>. Prefix versions begin with <code class="text-cyan-300">S</code>, for example <code class="text-cyan-300">SHelp</code>.</p>
+                </div>
+
+                <h3 class="font-mono text-sm uppercase tracking-wider text-brand-300 mb-5">Everyday commands</h3>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
+                    <article class="command-card glass-card rounded-2xl p-6 transition-all"><code class="text-cyan-300 font-mono text-lg">/ping | SPing</code><p class="text-sm text-gray-400 mt-3">Check the bot’s Discord gateway latency. Also available as <code>SPing</code>.</p></article>
+                    <article class="command-card glass-card rounded-2xl p-6 transition-all"><code class="text-cyan-300 font-mono text-lg">/help | SHelp</code><p class="text-sm text-gray-400 mt-3">Show the command menu. Also available as <code>SHelp</code>.</p></article>
+                    <article class="command-card glass-card rounded-2xl p-6 transition-all"><code class="text-cyan-300 font-mono text-lg">/changelog | SChangelog</code><p class="text-sm text-gray-400 mt-3">Read the latest changes. Also available as <code>SChangelog</code>.</p></article>
+                    <article class="command-card glass-card rounded-2xl p-6 transition-all"><code class="text-cyan-300 font-mono text-lg">/status</code><p class="text-sm text-gray-400 mt-3">Show uptime, latency, version, and whether the bot is operational or in maintenance.</p></article>
+                    <article class="command-card glass-card rounded-2xl p-6 transition-all"><code class="text-cyan-300 font-mono text-lg">/userinfo [member]</code><p class="text-sm text-gray-400 mt-3">View account creation time, server join time, ID, and roles. Leave the member blank to view yourself.</p></article>
+                    <article class="command-card glass-card rounded-2xl p-6 transition-all"><code class="text-cyan-300 font-mono text-lg">/serverinfo</code><p class="text-sm text-gray-400 mt-3">View The Windows 7 Network’s description, owner, creation date, members, channels, roles, and boosts.</p></article>
+                    <article class="command-card glass-card rounded-2xl p-6 transition-all"><code class="text-cyan-300 font-mono text-lg">/ver | SVer</code><p class="text-sm text-gray-400 mt-3">Show Stefi-Bot and Python versions. Also available as <code>SVer</code>.</p></article>
+                </div>
+
+                <h3 class="font-mono text-sm uppercase tracking-wider text-cyan-300 mb-5">Community commands</h3>
+                <div class="grid sm:grid-cols-2 gap-5 mb-12">
+                    <article class="command-card glass-card rounded-2xl p-6 transition-all"><code class="text-cyan-300 font-mono text-lg">/suggest</code><p class="text-sm text-gray-400 mt-3">Choose a category, enter a title and description, and post a tagged suggestion to the suggestions channel.</p></article>
+                    <article class="command-card glass-card rounded-2xl p-6 transition-all"><code class="text-cyan-300 font-mono text-lg">/credits | SCredits</code><p class="text-sm text-gray-400 mt-3">Show the credits and everyone behind Stefi-Bot.</p></article>
+                    <article class="command-card glass-card rounded-2xl p-6 transition-all"><code class="text-cyan-300 font-mono text-lg">/bugreport</code><p class="text-sm text-gray-400 mt-3">Submit a bug report. The bot posts it to the configured report channel and assigns a tracking ID.</p></article>
+                </div>
+
+                <h3 class="font-mono text-sm uppercase tracking-wider text-violet-300 mb-5">Staff and moderation commands</h3>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <article class="command-card glass-card rounded-2xl p-6 transition-all"><code class="text-violet-300 font-mono text-lg">/status-maintenance</code><p class="text-sm text-gray-400 mt-3">Save maintenance mode and show it in the bot’s Discord presence. Administrator only.</p></article>
+                    <article class="command-card glass-card rounded-2xl p-6 transition-all"><code class="text-violet-300 font-mono text-lg">/status-functional</code><p class="text-sm text-gray-400 mt-3">Save functional mode and restore the operational presence. Administrator only.</p></article>
+                    <article class="command-card glass-card rounded-2xl p-6 transition-all"><code class="text-violet-300 font-mono text-lg">/setstatus</code><p class="text-sm text-gray-400 mt-3">Set a custom activity and online status. Administrator only.</p></article>
+                    <article class="command-card glass-card rounded-2xl p-6 transition-all"><code class="text-violet-300 font-mono text-lg">/sendmessage</code><p class="text-sm text-gray-400 mt-3">Choose a channel and send a message as Stefi-Bot. Requires Manage Server.</p></article>
+                    <article class="command-card glass-card rounded-2xl p-6 transition-all"><code class="text-violet-300 font-mono text-lg">/ban | SBan · /unban | SUnban · /kick | SKick</code><p class="text-sm text-gray-400 mt-3">Moderation actions restricted to the roles configured for each action. Ban and kick accept a reason.</p></article>
+                    <article class="command-card glass-card rounded-2xl p-6 transition-all"><code class="text-violet-300 font-mono text-lg">/timeout | STimeout [member] [minutes] </code><p class="text-sm text-gray-400 mt-3">Apply a timeout from 1 to 40,320 minutes. Restricted to configured moderation roles.</p></article>
+                    <article class="command-card glass-card rounded-2xl p-6 transition-all"><code class="text-violet-300 font-mono text-lg">/untimeout | SUntimeout [member]</code><p class="text-sm text-gray-400 mt-3">Remove a member’s timeout. Restricted to configured moderation roles.</p></article>
+                    <article class="command-card glass-card rounded-2xl p-6 transition-all"><code class="text-violet-300 font-mono text-lg">/dm | SDM · /sendwarn1</code><p class="text-sm text-gray-400 mt-3">Send a direct message or the Warning #1 template. Restricted to configured trusted roles.</p></article>
+                    <article class="command-card glass-card rounded-2xl p-6 transition-all"><code class="text-violet-300 font-mono text-lg">/role add · /role remove</code><p class="text-sm text-gray-400 mt-3">Manages the role system by either adding them to a user or removing them.</p></article>
+                </div>
+            </div>
+        </section>
+
+                        </span>
+
+                    </article>
+
+                </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section id="features" class="py-20 px-6 anchor-section">
+
+            <div class="max-w-6xl mx-auto">
+
+                <div class="text-center max-w-2xl mx-auto mb-14 scroll-fade">
+
+                    <div class="text-cyan-400 font-mono
+                                text-sm uppercase tracking-wider mb-3">
+
+                        <i class="fa-solid fa-layer-group"></i>
+                        What Stefi-Bot offers
+
+                    </div>
+
+                    <h2 class="text-3xl sm:text-4xl
+                               font-bold text-white">
+
+                        Community tools and features.
+
+                    </h2>
+
+                    <p class="text-gray-400 mt-4 leading-relaxed">
+                        Stefi-Bot is designed to assist the TW7N
+                        community through server tools and interactive
+                        conversations.
+                    </p>
+
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-6">
+
+                    <!-- Role Management -->
+                    <article class="glass-card rounded-2xl p-7
+                                    scroll-fade">
+
+                        <div class="w-12 h-12 rounded-xl
+                                    bg-violet-500/20 text-violet-300
+                                    flex items-center justify-center
+                                    text-2xl mb-5">
+
+                            <i class="fa-solid fa-user-tag"></i>
+
+                        </div>
+
+                        <div class="flex items-center gap-3 mb-3">
+
+                            <h3 class="text-xl font-bold text-white">
+                                Role Management
+                            </h3>
+
+                            <span class="text-xs px-2.5 py-1
+                                         rounded-full bg-green-500/10
+                                         border border-green-500/20
+                                         text-green-300">
+
+                                New in v1.9
+
+                            </span>
+
+                        </div>
+
+                        <p class="text-sm text-gray-400 leading-relaxed">
+
+                            Stefi-Bot introduces role management
+                            functionality in version 1.9.
+
+                            This feature expands the bot's ability
+                            to support role-related administration
+                            within The Windows 7 Network.
+
+                        </p>
+
+                        <div class="mt-6 p-4 rounded-xl
+                                    bg-gray-950/50 border border-gray-800">
+
+                            <p class="text-xs text-gray-500
+                                      font-mono uppercase mb-2">
+
+                                Feature introduction
+
+                            </p>
+
+                            <p class="text-sm text-gray-300">
+                                Role management • Stefi-Bot v1.9
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                    <!-- Talk Back -->
+                    <article class="glass-card rounded-2xl p-7
+                                    scroll-fade">
+
+                        <div class="w-12 h-12 rounded-xl
+                                    bg-cyan-500/20 text-cyan-300
+                                    flex items-center justify-center
+                                    text-2xl mb-5">
+
+                            <i class="fa-solid fa-comments"></i>
+
+                        </div>
+
+                        <div class="flex items-center gap-3 mb-3">
+
+                            <h3 class="text-xl font-bold text-white">
+                                Talk-back System
+                            </h3>
+
+                            <span class="text-xs px-2.5 py-1
+                                         rounded-full bg-cyan-500/10
+                                         border border-cyan-500/20
+                                         text-cyan-300">
+
+                                Improved in v1.9
+
+                            </span>
+
+                        </div>
+
+                        <p class="text-sm text-gray-400 leading-relaxed">
+
+                            The talk-back system allows members
+                            to interact with Stefi-Bot through
+                            socializing and conversational responses.
+
+                            Its v1.9 update improves the system
+                            and expands the topics it can help
+                            members with.
+
+                        </p>
+
+                        <div class="mt-6 p-4 rounded-xl
+                                    bg-gray-950/50 border border-gray-800">
+
+                            <p class="text-xs text-gray-500
+                                      font-mono uppercase mb-2">
+
+                                System
+
+                            </p>
+
+                            <p class="text-sm text-gray-300">
+                                Interactive community conversations
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                    <!-- Documentation -->
+                    <article class="glass-card rounded-2xl p-7
+                                    scroll-fade">
+
+                        <div class="w-12 h-12 rounded-xl
+                                    bg-brand-500/20 text-brand-300
+                                    flex items-center justify-center
+                                    text-2xl mb-5">
+
+                            <i class="fa-solid fa-book-open"></i>
+
+                        </div>
+
+                        <h3 class="text-xl font-bold text-white mb-3">
+                            Documentation Assistance
+                        </h3>
+
+                        <p class="text-sm text-gray-400 leading-relaxed">
+
+                            Members can ask Stefi-Bot questions
+                            about its documentation.
+
+                            Instead of having to manually search
+                            through every document, members can
+                            use the talk-back system to ask
+                            documentation-related questions.
+
+                        </p>
+
+                        <div class="mt-6 space-y-3">
+
+                            <div class="flex items-center gap-3
+                                        text-sm text-gray-300">
+
+                                <i class="fa-solid fa-check
+                                          text-cyan-400"></i>
+
+                                Ask about documentation.
+
+                            </div>
+
+                            <div class="flex items-center gap-3
+                                        text-sm text-gray-300">
+
+                                <i class="fa-solid fa-check
+                                          text-cyan-400"></i>
+
+                                Get help understanding information.
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                    <!-- TW7N -->
+                    <article class="glass-card rounded-2xl p-7
+                                    scroll-fade">
+
+                        <div class="w-12 h-12 rounded-xl
+                                    bg-green-500/20 text-green-300
+                                    flex items-center justify-center
+                                    text-2xl mb-5">
+
+                            <i class="fa-brands fa-discord"></i>
+
+                        </div>
+
+                        <h3 class="text-xl font-bold text-white mb-3">
+                            TW7N Server Assistance
+                        </h3>
+
+                        <p class="text-sm text-gray-400 leading-relaxed">
+
+                            Not sure what you can do in The Windows
+                            7 Network?
+
+                            Ask Stefi-Bot!
+
+                            The improved talk-back system can answer
+                            questions about what members can do
+                            within TW7N.
+
+                        </p>
+
+                        <div class="mt-6 p-4 rounded-xl
+                                    bg-gray-950/50 border border-gray-800">
+
+                            <p class="text-xs text-gray-500
+                                      font-mono uppercase mb-2">
+
+                                Purpose
+
+                            </p>
+
+                            <p class="text-sm text-gray-300">
+                                Helping members understand the server
+                                and its activities.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                    <!-- Community Respect -->
+                    <article class="glass-card rounded-2xl p-7
+                                    scroll-fade lg:col-span-2">
+
+                        <div class="flex flex-col sm:flex-row
+                                    items-start gap-5">
+
+                            <div class="w-12 h-12 rounded-xl
+                                        bg-cyan-500/20 text-cyan-300
+                                        flex items-center justify-center
+                                        text-2xl shrink-0">
+
+                                <i class="fa-solid fa-handshake"></i>
+
+                            </div>
+
+                            <div class="flex-1">
+
+                                <h3 class="text-xl font-bold text-white mb-3">
+                                    Community Respect
+                                </h3>
+
+                                <p class="text-sm text-gray-400
+                                          leading-relaxed">
+
+                                    Stefi-Bot's improved socializing
+                                    system includes a friendly reminder
+                                    about respecting people who have
+                                    Windows or Microsoft profiles.
+
+                                    Having a Windows or Microsoft
+                                    profile should never be a reason
+                                    to judge someone.
+
+                                </p>
+
+                                <div class="mt-5 border-l-2
+                                            border-cyan-500/60 pl-4">
+
+                                    <p class="text-cyan-300
+                                              font-medium text-sm">
+
+                                        Respect everyone in the
+                                        community, regardless of
+                                        the platforms or profiles
+                                        they use.
+
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Changelog -->
+        <section id="changelog"
+                 class="py-20 px-6
+                        bg-gradient-to-b from-transparent
+                        via-gray-950/50 to-transparent
+                        anchor-section">
+
+            <div class="max-w-5xl mx-auto">
+
+                <div class="text-center max-w-2xl mx-auto mb-12 scroll-fade">
+
+                    <div class="text-cyan-400 font-mono
+                                text-sm uppercase tracking-wider mb-3">
+
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                        Version History
+
+                    </div>
+
+                    <h2 class="text-3xl sm:text-4xl
+                               font-bold text-white">
+
+                        What's new in v1.9?
+
+                    </h2>
+
+                    <p class="text-gray-400 mt-4">
+                        The latest documented update to Stefi-Bot.
+                    </p>
+
+                </div>
+
+                <article class="glass-card rounded-2xl p-6 sm:p-9
+                                scroll-fade">
+
+                    <div class="flex flex-wrap items-center
+                                justify-between gap-4 mb-8">
+
+                        <div>
+
+                            <span class="text-xs font-mono
+                                         uppercase tracking-wider
+                                         text-cyan-400">
+
+                                Latest Release
+
+                            </span>
+
+                            <h3 class="text-3xl font-bold
+                                       text-white mt-2">
+
+                                Stefi-Bot v1.9
+
+                            </h3>
+
+                        </div>
+
+                        <span class="px-4 py-2 rounded-full
+                                     bg-green-500/10
+                                     border border-green-500/20
+                                     text-green-300 text-sm">
+
+                            Latest version
+
+                        </span>
+
+                    </div>
+
+                    <div class="space-y-8">
+
+                        <!-- New Features -->
+                        <div>
+
+                            <h4 class="text-lg font-bold
+                                       text-white mb-3">
+
+                                <i class="fa-solid fa-sparkles
+                                          text-yellow-300 mr-2"></i>
+
+                                New Features
+
+                            </h4>
+
+                            <div class="bg-gray-950/50 rounded-xl p-5
+                                        border border-gray-800">
+
+                                <p class="text-white font-semibold">
+                                    Role Management
+                                </p>
+
+                                <p class="text-sm text-gray-400 mt-2">
+                                    Role management functionality
+                                    was introduced.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Improvements -->
+                        <div>
+
+                            <h4 class="text-lg font-bold
+                                       text-white mb-3">
+
+                                <i class="fa-solid fa-wrench
+                                          text-cyan-300 mr-2"></i>
+
+                                Improvements
+
+                            </h4>
+
+                            <div class="bg-gray-950/50 rounded-xl p-5
+                                        border border-gray-800">
+
+                                <p class="text-white font-semibold mb-3">
+                                    Improved Socializing System (Talk-back)
+                                </p>
+
+                                <ul class="space-y-3 text-sm text-gray-400">
+
+                                    <li class="flex items-start gap-3">
+
+                                        <i class="fa-solid fa-check
+                                                  text-cyan-400 mt-1"></i>
+
+                                        Documentation can now be asked about.
+
+                                    </li>
+
+                                    <li class="flex items-start gap-3">
+
+                                        <i class="fa-solid fa-check
+                                                  text-cyan-400 mt-1"></i>
+
+                                        Members can ask what they can
+                                        do on The Windows 7 Network.
+
+                                    </li>
+
+                                    <li class="flex items-start gap-3">
+
+                                        <i class="fa-solid fa-check
+                                                  text-cyan-400 mt-1"></i>
+
+                                        A friendly reminder was added:
+                                        people with Windows/Microsoft
+                                        profiles should not be judged.
+
+                                    </li>
+
+                                </ul>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Bug Fixes -->
+                        <div>
+
+                            <h4 class="text-lg font-bold
+                                       text-white mb-3">
+
+                                <i class="fa-solid fa-bug
+                                          text-green-300 mr-2"></i>
+
+                                Bug Fixes
+
+                            </h4>
+
+                            <div class="bg-gray-950/50 rounded-xl p-5
+                                        border border-gray-800">
+
+                                <p class="text-sm text-gray-300">
+                                    There were no bugs in the previous
+                                    update. Yay!
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="mt-9 pt-6 border-t border-gray-800
+                                flex flex-wrap items-center
+                                justify-between gap-4">
+
+                        <span class="text-xs text-gray-500 font-mono">
+                            Requested by stefi159019
+                        </span>
+
+                        <span class="text-xs text-gray-500 font-mono">
+                            Stefi-Bot • v1.9
+                        </span>
+
+                    </div>
+
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="px-6 py-10">
+
+            <div class="max-w-6xl mx-auto border-t
+                        border-gray-800/80 pt-8
+                        flex flex-col sm:flex-row
+                        items-center justify-between gap-4
+                        text-xs font-mono text-gray-500">
+
+                <div class="text-center sm:text-left">
+
+                    <p>
+                        Stefi-Bot Documentation • Version 1.9
+                    </p>
+
+                    <p class="mt-2">
+                        The Windows 7 Network
+                    </p>
+
+                </div>
+
+                <a href="../../index.html"
+                   class="hover:text-cyan-300 transition-colors
+                          flex items-center gap-2">
+
+                    Back to Stefi9.GitHub.io
+
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                </a>
+
+            </div>
+
+        </footer>
+
+    </main>
+
+    <!-- Scroll Animations -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const elements = document.querySelectorAll('.scroll-fade');
+
+            if (!('IntersectionObserver' in window)) {
+
+                elements.forEach(element => {
+                    element.classList.add('is-visible');
+                });
+
+                return;
+            }
+
+            const observer = new IntersectionObserver(entries => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add('is-visible');
+                        entry.target.classList.remove('fade-out');
+
+                    } else if (entry.boundingClientRect.top < 0) {
+
+                        entry.target.classList.add('fade-out');
+
+                    } else {
+
+                        entry.target.classList.remove('is-visible');
+
+                    }
+
+                });
+
+            }, {
+                root: null,
+                rootMargin: '-5% 0px -5% 0px',
+                threshold: 0.12
+            });
+
+            elements.forEach(element => {
+                observer.observe(element);
+            });
+
+        });
+    </script>
+
+</body>
+</html>

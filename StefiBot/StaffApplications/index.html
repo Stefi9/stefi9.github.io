@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stefi9.GitHub.io</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; background: #111; color: #f5f5f5; }
+    #site-frame { display: block; width: 100%; height: 100%; border: 0; background: #111; }
+    .overlay { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; background: #111; text-align: center; }
+    #loading { transition: opacity .35s ease, visibility .35s ease; }
+    #loading.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .loading-content { color: #c7c7c7; font-size: clamp(1.1rem, 3vw, 1.5rem); animation: loading-pulse 1.5s ease-in-out infinite; }
+    .spinner { width: 38px; height: 38px; margin: 0 auto 18px; border: 4px solid #333; border-top-color: #168cf5; border-radius: 50%; animation: spin .8s linear infinite; }
+    #fallback { visibility: hidden; opacity: 0; pointer-events: none; background: rgb(17 17 17 / 84%); backdrop-filter: blur(5px); transition: opacity .25s ease, visibility .25s ease; }
+    #fallback.visible { visibility: visible; opacity: 1; pointer-events: auto; }
+    .card { width: min(100%, 520px); padding: 42px 36px; border: 1px solid #333; border-radius: 12px; background: #1e1e1e; box-shadow: 0 18px 60px rgb(0 0 0 / 45%); transform: translateY(18px) scale(.94); opacity: 0; }
+    #fallback.visible .card { animation: pop-in .45s cubic-bezier(.2,.85,.25,1.2) forwards; }
+    h1 { margin: 0 0 14px; color: #168cf5; font-size: clamp(2rem, 7vw, 3rem); }
+    p { margin: 0 0 28px; color: #c7c7c7; line-height: 1.6; }
+    a { display: inline-block; padding: 11px 20px; border: 1px solid #444; border-radius: 6px; background: #333; color: #168cf5; font-weight: 700; text-decoration: none; }
+    a:hover, a:focus-visible { background: #414141; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes loading-pulse { 50% { opacity: .55; } }
+    @keyframes pop-in { to { transform: translateY(0) scale(1); opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <iframe id="site-frame" src="https://stefis-server.apps.bot-hosting.cloud/StaffApplication/" title="Embedded website" allow="fullscreen"></iframe>
+  <div id="loading" class="overlay" role="status" aria-live="polite">
+    <div class="loading-content"><div class="spinner" aria-hidden="true"></div>Loading Staff Applications...</div>
+  </div>
+  <main id="fallback" class="overlay" role="alert" aria-live="assertive">
+    <section class="card">
+      <h1>Staff Applications cannot be accessed.</h1>
+      <p>The Windows 7 Network Staff Applications cannot be accessed. Please contact the owner. In the mean-time, you can go back to the main page by clicking the button below.</p>
+      <a href="https://stefi9.github.io/">Go to stefi9.github.io</a>
+    </section>
+  </main>
+  <script>
+    const frame = document.getElementById('site-frame');
+    const loading = document.getElementById('loading');
+    const fallback = document.getElementById('fallback');
+    const simulateDown = new URLSearchParams(window.location.search).get('simulateDown') === '1';
+
+    function showFallback() {
+      loading.classList.add('hidden');
+      fallback.classList.add('visible');
+    }
+
+    if (simulateDown) {
+      // Predictable visual test: skip the remote frame and show the fallback.
+      frame.remove();
+      window.setTimeout(showFallback, 1200);
+    } else {
+      const timeout = window.setTimeout(showFallback, 12000);
+      frame.addEventListener('load', () => {
+        window.clearTimeout(timeout);
+        loading.classList.add('hidden');
+      });
+      frame.addEventListener('error', showFallback);
+    }
+  </script>
+</body>
+</html>
+
+
