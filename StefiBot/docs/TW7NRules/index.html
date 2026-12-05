@@ -1,0 +1,1083 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="The Windows 7 Network (TW7N) - Server Rules, verification instructions and information.">
+    <meta name="theme-color" content="#080d18">
+
+    <title>Server Rules | The Windows 7 Network</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            color-scheme: dark;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #080d18;
+            color: #e5e7eb;
+        }
+
+        code,
+        .font-mono {
+            font-family: 'Fira Code', monospace;
+        }
+
+        .background-glow {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .background-glow::before,
+        .background-glow::after {
+            content: "";
+            position: absolute;
+            width: 550px;
+            height: 550px;
+            border-radius: 50%;
+            filter: blur(130px);
+            opacity: 0.13;
+        }
+
+        .background-glow::before {
+            background: #0891b2;
+            top: -200px;
+            left: -150px;
+        }
+
+        .background-glow::after {
+            background: #2563eb;
+            right: -200px;
+            top: 350px;
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(148, 163, 184, 0.13);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            transition: border-color 0.25s ease,
+                        transform 0.25s ease,
+                        background 0.25s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(34, 211, 238, 0.3);
+        }
+
+        .nav-link {
+            color: #9ca3af;
+            transition: color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: #67e8f9;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #67e8f9, #60a5fa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .scroll-fade {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.6s ease,
+                        transform 0.6s ease;
+        }
+
+        .scroll-fade.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-heading {
+            scroll-margin-top: 100px;
+        }
+
+        /* Discord link buttons */
+        .discord-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+            padding: 0.8rem 1.25rem;
+            border-radius: 0.8rem;
+            background: rgba(34, 211, 238, 0.12);
+            border: 1px solid rgba(34, 211, 238, 0.35);
+            color: #67e8f9;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .discord-button:hover {
+            background: rgba(34, 211, 238, 0.22);
+            border-color: rgba(34, 211, 238, 0.7);
+            transform: translateY(-2px);
+        }
+
+        .discord-button:focus-visible {
+            outline: 2px solid #67e8f9;
+            outline-offset: 4px;
+        }
+
+        .discord-button i {
+            font-size: 1rem;
+        }
+
+        .rule-number {
+            font-family: 'Fira Code', monospace;
+            color: #67e8f9;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .punishment-row:nth-child(even) {
+            background: rgba(30, 41, 59, 0.35);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen">
+
+    <!-- Background -->
+    <div class="background-glow"></div>
+
+    <!-- Navigation -->
+    <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-xl">
+        <nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+
+            <a href="#" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center">
+                    <i class="fa-brands fa-windows text-cyan-300 text-xl"></i>
+                </div>
+
+                <div>
+                    <p class="font-bold text-white leading-tight">
+                        The Windows 7 Network
+                    </p>
+                    <p class="text-xs text-gray-500">
+                        TW7N
+                    </p>
+                </div>
+            </a>
+
+            <div class="hidden md:flex items-center gap-7 text-sm">
+                <a href="#rules" class="nav-link">Rules</a>
+                <a href="#punishments" class="nav-link">Punishments</a>
+                <a href="#warnings" class="nav-link">Warning System</a>
+                <a href="#verification" class="nav-link">Verification</a>
+                <a href="#support" class="nav-link">Support</a>
+            </div>
+
+            <a
+                href="https://discord.com/channels/1358864190877597846"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cyan-400/10 border border-cyan-400/20 text-cyan-300 text-sm font-semibold hover:bg-cyan-400/20 transition"
+            >
+                <i class="fa-brands fa-discord"></i>
+                Open Discord
+            </a>
+
+        </nav>
+    </header>
+
+
+    <main class="max-w-7xl mx-auto px-6 py-16">
+
+        <!-- Hero -->
+        <section class="text-center max-w-3xl mx-auto mb-20 scroll-fade">
+
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-400/10 border border-cyan-400/20 text-cyan-300 text-xs font-semibold tracking-wide mb-7">
+                <i class="fa-solid fa-shield-halved"></i>
+                THE WINDOWS 7 NETWORK
+            </div>
+
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-white mb-6">
+                Server <span class="gradient-text">Rules</span>
+            </h1>
+
+            <p class="text-gray-400 text-base md:text-lg leading-relaxed">
+                Welcome to The Windows 7 Network!
+                To keep our community enjoyable, safe and friendly,
+                please read and follow all the rules below.
+            </p>
+
+            <div class="flex flex-wrap justify-center gap-3 mt-8">
+                <a href="#rules" class="discord-button">
+                    <i class="fa-solid fa-book-open"></i>
+                    Read the rules
+                </a>
+
+                <a href="#verification" class="discord-button">
+                    <i class="fa-solid fa-circle-check"></i>
+                    Verification
+                </a>
+            </div>
+
+        </section>
+
+
+        <!-- Rules -->
+        <section id="rules" class="section-heading mb-20">
+
+            <div class="mb-9 scroll-fade">
+                <p class="text-cyan-400 text-xs font-bold tracking-widest uppercase mb-2">
+                    Community Guidelines
+                </p>
+
+                <h2 class="text-3xl font-bold text-white">
+                    The 10 Rules
+                </h2>
+
+                <p class="text-gray-500 mt-2">
+                    Please follow these rules whenever you use the server.
+                </p>
+            </div>
+
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- Rule 1 -->
+                <article class="glass-card rounded-2xl p-7 scroll-fade">
+                    <div class="flex items-center justify-between mb-5">
+                        <i class="fa-solid fa-comment-slash text-cyan-300 text-2xl"></i>
+                        <span class="rule-number">RULE §1</span>
+                    </div>
+
+                    <h3 class="text-lg font-bold text-white mb-3">
+                        No Spamming or Bad Words
+                    </h3>
+
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Do not spam messages, flood channels or use
+                        inappropriate language.
+                    </p>
+                </article>
+
+
+                <!-- Rule 2 -->
+                <article class="glass-card rounded-2xl p-7 scroll-fade">
+                    <div class="flex items-center justify-between mb-5">
+                        <i class="fa-solid fa-language text-cyan-300 text-2xl"></i>
+                        <span class="rule-number">RULE §2</span>
+                    </div>
+
+                    <h3 class="text-lg font-bold text-white mb-3">
+                        English or German ONLY
+                    </h3>
+
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Only English and German are allowed throughout
+                        the server.
+                    </p>
+                </article>
+
+
+                <!-- Rule 3 -->
+                <article class="glass-card rounded-2xl p-7 scroll-fade">
+                    <div class="flex items-center justify-between mb-5">
+                        <i class="fa-solid fa-user-shield text-cyan-300 text-2xl"></i>
+                        <span class="rule-number">RULE §3</span>
+                    </div>
+
+                    <h3 class="text-lg font-bold text-white mb-3">
+                        No Mini-Modding
+                    </h3>
+
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Do not act like a moderator if you are not one.
+                        Leave moderation to the staff team.
+                    </p>
+                </article>
+
+
+                <!-- Rule 4 -->
+                <article class="glass-card rounded-2xl p-7 scroll-fade">
+                    <div class="flex items-center justify-between mb-5">
+                        <i class="fa-solid fa-handshake text-cyan-300 text-2xl"></i>
+                        <span class="rule-number">RULE §4</span>
+                    </div>
+
+                    <h3 class="text-lg font-bold text-white mb-3">
+                        Just Behave
+                    </h3>
+
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Treat other members respectfully and use common
+                        sense. Keep the community friendly.
+                    </p>
+                </article>
+
+
+                <!-- Rule 5 -->
+                <article class="glass-card rounded-2xl p-7 scroll-fade">
+                    <div class="flex items-center justify-between mb-5">
+                        <i class="fa-solid fa-ban text-cyan-300 text-2xl"></i>
+                        <span class="rule-number">RULE §5</span>
+                    </div>
+
+                    <h3 class="text-lg font-bold text-white mb-3">
+                        No NSFW Content
+                    </h3>
+
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        NSFW or otherwise inappropriate content is
+                        strictly prohibited.
+                    </p>
+                </article>
+
+
+                <!-- Rule 6 -->
+                <article class="glass-card rounded-2xl p-7 scroll-fade">
+                    <div class="flex items-center justify-between mb-5">
+                        <i class="fa-solid fa-bell-slash text-cyan-300 text-2xl"></i>
+                        <span class="rule-number">RULE §6</span>
+                    </div>
+
+                    <h3 class="text-lg font-bold text-white mb-3">
+                        No Unnecessary Staff Pings
+                    </h3>
+
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Do not ping moderators, staff members or the
+                        owner without a valid reason.
+                    </p>
+                </article>
+
+
+                <!-- Rule 7 -->
+                <article class="glass-card rounded-2xl p-7 scroll-fade">
+                    <div class="flex items-center justify-between mb-5">
+                        <i class="fa-solid fa-id-card text-cyan-300 text-2xl"></i>
+                        <span class="rule-number">RULE §7</span>
+                    </div>
+
+                    <h3 class="text-lg font-bold text-white mb-3">
+                        Set Up Your Roles
+                    </h3>
+
+                    <p class="text-sm text-gray-400 leading-relaxed mb-5">
+                        Go to
+                        <a
+                            href="https://discord.com/channels/1358864190877597846/1545343988117147708"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="text-cyan-300 font-semibold hover:text-cyan-200 underline underline-offset-4"
+                        >
+                            Text💳-reaction-roles
+                        </a>
+                        to set up your roles. Punishments depend on
+                        how long you go without setting them up.
+                    </p>
+
+                    <a
+                        href="https://discord.com/channels/1358864190877597846/1545343988117147708"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="discord-button"
+                    >
+                        <i class="fa-brands fa-discord"></i>
+                        Open Reaction Roles
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </a>
+                </article>
+
+
+                <!-- Rule 8 -->
+                <article class="glass-card rounded-2xl p-7 scroll-fade">
+                    <div class="flex items-center justify-between mb-5">
+                        <i class="fa-solid fa-headphones text-cyan-300 text-2xl"></i>
+                        <span class="rule-number">RULE §8</span>
+                    </div>
+
+                    <h3 class="text-lg font-bold text-white mb-3">
+                        Behave in Voice Channels
+                    </h3>
+
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Behave appropriately in voice channels.
+                        Screaming, excessive swearing and disruptive
+                        behaviour are not allowed.
+                    </p>
+                </article>
+
+
+                <!-- Rule 9 -->
+                <article class="glass-card rounded-2xl p-7 scroll-fade">
+                    <div class="flex items-center justify-between mb-5">
+                        <i class="fa-solid fa-file-contract text-cyan-300 text-2xl"></i>
+                        <span class="rule-number">RULE §9</span>
+                    </div>
+
+                    <h3 class="text-lg font-bold text-white mb-3">
+                        Follow Discord's Terms of Service
+                    </h3>
+
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        You must follow Discord's Terms of Service,
+                        including its minimum age requirements and
+                        all other applicable requirements.
+                    </p>
+                </article>
+
+
+                <!-- Rule 10 -->
+                <article class="glass-card rounded-2xl p-7 scroll-fade">
+                    <div class="flex items-center justify-between mb-5">
+                        <i class="fa-solid fa-face-smile text-cyan-300 text-2xl"></i>
+                        <span class="rule-number">RULE §10</span>
+                    </div>
+
+                    <h3 class="text-lg font-bold text-white mb-3">
+                        Have Fun!
+                    </h3>
+
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Enjoy your time in The Windows 7 Network
+                        and have fun with the community!
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+
+        <!-- Additional Notices -->
+        <section class="mb-20">
+
+            <div class="mb-9 scroll-fade">
+                <p class="text-cyan-400 text-xs font-bold tracking-widest uppercase mb-2">
+                    Important Information
+                </p>
+
+                <h2 class="text-3xl font-bold text-white">
+                    Additional Notices
+                </h2>
+            </div>
+
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <!-- Advertising -->
+                <article class="glass-card rounded-2xl p-7 scroll-fade">
+
+                    <div class="flex items-center gap-3 mb-5">
+                        <i class="fa-solid fa-bullhorn text-cyan-300 text-2xl"></i>
+
+                        <h3 class="text-lg font-bold text-white">
+                            Advertising
+                        </h3>
+                    </div>
+
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Advertising is only allowed in
+                        <span class="text-cyan-300 font-semibold">
+                            Text📈-ads-room
+                        </span>.
+                        Members without the special role can only view
+                        advertisements in that channel.
+                    </p>
+
+                    <p class="text-sm text-gray-400 leading-relaxed mt-3">
+                        Advertising outside the designated channel
+                        will result in a warning.
+                    </p>
+
+                </article>
+
+
+                <!-- Support -->
+                <article id="support" class="glass-card rounded-2xl p-7 scroll-fade">
+
+                    <div class="flex items-center gap-3 mb-5">
+                        <i class="fa-solid fa-life-ring text-cyan-300 text-2xl"></i>
+
+                        <h3 class="text-lg font-bold text-white">
+                            Administrative Support
+                        </h3>
+                    </div>
+
+                    <p class="text-sm text-gray-400 leading-relaxed mb-5">
+                        If you need administrative assistance,
+                        create a support ticket using the button below.
+                    </p>
+
+                    <a
+                        href="https://discord.com/channels/1358864190877597846/1549858946200895590/1563191299253862471"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="discord-button"
+                    >
+                        <i class="fa-brands fa-discord"></i>
+                        Open Support Ticket
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </a>
+
+                    <p class="text-sm text-gray-400 leading-relaxed mt-5">
+                        Alternatively, you can ping
+                        <span class="text-cyan-300 font-semibold">
+                            @Administrators
+                        </span>
+                        or the owner if necessary.
+                    </p>
+
+                </article>
+
+            </div>
+        </section>
+
+
+        <!-- Punishments -->
+        <section id="punishments" class="section-heading mb-20">
+
+            <div class="mb-9 scroll-fade">
+                <p class="text-cyan-400 text-xs font-bold tracking-widest uppercase mb-2">
+                    Moderation
+                </p>
+
+                <h2 class="text-3xl font-bold text-white">
+                    Punishment System
+                </h2>
+
+                <p class="text-gray-500 mt-2">
+                    The following punishments apply to the corresponding rules.
+                </p>
+            </div>
+
+
+            <div class="glass-card rounded-2xl overflow-hidden scroll-fade">
+
+                <div class="overflow-x-auto">
+
+                    <table class="w-full text-sm text-left">
+
+                        <thead class="bg-slate-800/70 text-gray-300 uppercase text-xs tracking-wider">
+                            <tr>
+                                <th class="px-6 py-5">Rule</th>
+                                <th class="px-6 py-5">Violation</th>
+                                <th class="px-6 py-5">Punishment</th>
+                            </tr>
+                        </thead>
+
+                        <tbody class="text-gray-400">
+
+                            <tr class="punishment-row border-t border-slate-800">
+                                <td class="px-6 py-5 font-mono text-cyan-300">§1</td>
+                                <td class="px-6 py-5">Spamming or bad words</td>
+                                <td class="px-6 py-5 text-white font-medium">Timeout – 30 minutes</td>
+                            </tr>
+
+                            <tr class="punishment-row border-t border-slate-800">
+                                <td class="px-6 py-5 font-mono text-cyan-300">§2</td>
+                                <td class="px-6 py-5">Using languages other than English or German</td>
+                                <td class="px-6 py-5 text-white font-medium">Timeout – 30 minutes</td>
+                            </tr>
+
+                            <tr class="punishment-row border-t border-slate-800">
+                                <td class="px-6 py-5 font-mono text-cyan-300">§3</td>
+                                <td class="px-6 py-5">Mini-modding</td>
+                                <td class="px-6 py-5 text-white font-medium">Polite reminder from moderator</td>
+                            </tr>
+
+                            <tr class="punishment-row border-t border-slate-800">
+                                <td class="px-6 py-5 font-mono text-cyan-300">§4</td>
+                                <td class="px-6 py-5">Misbehaviour</td>
+                                <td class="px-6 py-5 text-white font-medium">Timeout – 30 minutes</td>
+                            </tr>
+
+                            <tr class="punishment-row border-t border-slate-800">
+                                <td class="px-6 py-5 font-mono text-cyan-300">§5</td>
+                                <td class="px-6 py-5">NSFW content</td>
+                                <td class="px-6 py-5 text-red-300 font-medium">Permanent ban</td>
+                            </tr>
+
+                            <tr class="punishment-row border-t border-slate-800">
+                                <td class="px-6 py-5 font-mono text-cyan-300">§6</td>
+                                <td class="px-6 py-5">Unnecessary staff pings</td>
+                                <td class="px-6 py-5 text-white font-medium">Warning</td>
+                            </tr>
+
+                            <tr class="punishment-row border-t border-slate-800">
+                                <td class="px-6 py-5 font-mono text-cyan-300">§7</td>
+                                <td class="px-6 py-5">Not setting up roles</td>
+                                <td class="px-6 py-5 text-white font-medium">See schedule below</td>
+                            </tr>
+
+                            <tr class="punishment-row border-t border-slate-800">
+                                <td class="px-6 py-5 font-mono text-cyan-300">§8</td>
+                                <td class="px-6 py-5">Voice channel misbehaviour</td>
+                                <td class="px-6 py-5 text-white font-medium">Timeout – 1 hour</td>
+                            </tr>
+
+                            <tr class="punishment-row border-t border-slate-800">
+                                <td class="px-6 py-5 font-mono text-cyan-300">§9</td>
+                                <td class="px-6 py-5">Breaking Discord's Terms of Service</td>
+                                <td class="px-6 py-5 text-white font-medium">Warning</td>
+                            </tr>
+
+                            <tr class="punishment-row border-t border-slate-800">
+                                <td class="px-6 py-5 font-mono text-cyan-300">§10</td>
+                                <td class="px-6 py-5">Not having fun / general reminder</td>
+                                <td class="px-6 py-5 text-white font-medium">Polite reminder from moderator</td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+
+
+            <!-- Rule 7 Schedule -->
+            <div class="glass-card rounded-2xl p-7 mt-6 scroll-fade">
+
+                <div class="flex items-center gap-3 mb-6">
+                    <i class="fa-solid fa-clock text-cyan-300 text-xl"></i>
+
+                    <h3 class="text-lg font-bold text-white">
+                        Rule §7 – Role Setup Schedule
+                    </h3>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+
+                    <div class="bg-slate-800/50 rounded-xl p-5">
+                        <p class="text-xs text-gray-500 uppercase tracking-wider mb-2">
+                            After 1 week
+                        </p>
+
+                        <p class="text-white font-semibold">
+                            Warning
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-800/50 rounded-xl p-5">
+                        <p class="text-xs text-gray-500 uppercase tracking-wider mb-2">
+                            After 2 weeks
+                        </p>
+
+                        <p class="text-white font-semibold">
+                            Support ticket and warning
+                        </p>
+                    </div>
+
+                    <div class="bg-red-400/5 border border-red-400/20 rounded-xl p-5">
+                        <p class="text-xs text-red-300 uppercase tracking-wider mb-2">
+                            After 1 month
+                        </p>
+
+                        <p class="text-red-300 font-semibold">
+                            Ban
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Warning System -->
+        <section id="warnings" class="section-heading mb-20">
+
+            <div class="mb-9 scroll-fade">
+                <p class="text-cyan-400 text-xs font-bold tracking-widest uppercase mb-2">
+                    Escalation
+                </p>
+
+                <h2 class="text-3xl font-bold text-white">
+                    Warning System
+                </h2>
+
+                <p class="text-gray-500 mt-2">
+                    Repeated warning-labelled violations can lead to progressively
+                    stronger punishments.
+                </p>
+            </div>
+
+
+            <div class="glass-card rounded-2xl p-7 scroll-fade">
+
+                <p class="text-sm text-gray-400 leading-relaxed mb-7">
+                    Depending on the situation, a moderator may first correct
+                    the behaviour or apply a situational timeout.
+                    If a warning is issued, the following escalation applies:
+                </p>
+
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+                    <div class="bg-slate-800/50 rounded-xl p-6">
+                        <div class="text-cyan-300 text-2xl mb-4">
+                            <i class="fa-solid fa-1"></i>
+                        </div>
+
+                        <p class="text-xs text-gray-500 uppercase tracking-wider mb-2">
+                            First warning
+                        </p>
+
+                        <h3 class="text-xl font-bold text-white">
+                            2-hour timeout
+                        </h3>
+                    </div>
+
+
+                    <div class="bg-slate-800/50 rounded-xl p-6">
+                        <div class="text-cyan-300 text-2xl mb-4">
+                            <i class="fa-solid fa-2"></i>
+                        </div>
+
+                        <p class="text-xs text-gray-500 uppercase tracking-wider mb-2">
+                            Second warning
+                        </p>
+
+                        <h3 class="text-xl font-bold text-white">
+                            6-hour timeout
+                        </h3>
+                    </div>
+
+
+                    <div class="bg-red-400/5 border border-red-400/20 rounded-xl p-6">
+                        <div class="text-red-300 text-2xl mb-4">
+                            <i class="fa-solid fa-3"></i>
+                        </div>
+
+                        <p class="text-xs text-red-300 uppercase tracking-wider mb-2">
+                            Third warning
+                        </p>
+
+                        <h3 class="text-xl font-bold text-red-300">
+                            Server ban
+                        </h3>
+                    </div>
+
+                </div>
+
+
+                <p class="text-xs text-gray-500 mt-6 leading-relaxed">
+                    This warning escalation applies to warning-labelled
+                    violations. Rule-specific punishments and the Rule §7
+                    schedule remain separate.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Verification -->
+        <section id="verification" class="section-heading mb-20">
+
+            <div class="mb-9 scroll-fade">
+                <p class="text-cyan-400 text-xs font-bold tracking-widest uppercase mb-2">
+                    Account Security
+                </p>
+
+                <h2 class="text-3xl font-bold text-white">
+                    Server Verification
+                </h2>
+
+                <p class="text-gray-500 mt-2">
+                    Complete the one-time verification process to access
+                    the main server content.
+                </p>
+            </div>
+
+
+            <div class="glass-card rounded-2xl p-7 md:p-9 scroll-fade">
+
+                <div class="flex items-start gap-4 mb-8">
+
+                    <div class="w-12 h-12 shrink-0 rounded-xl bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center">
+                        <i class="fa-solid fa-shield-halved text-cyan-300 text-xl"></i>
+                    </div>
+
+                    <div>
+                        <h3 class="text-lg font-bold text-white mb-2">
+                            Why do we require verification?
+                        </h3>
+
+                        <p class="text-sm text-gray-400 leading-relaxed">
+                            Our verification system helps prevent bots and
+                            raids. It also includes a Honeypot system to
+                            improve server security.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="border-t border-slate-800 pt-8">
+
+                    <h3 class="text-lg font-bold text-white mb-6">
+                        How to verify your account
+                    </h3>
+
+
+                    <div class="space-y-6">
+
+                        <!-- Step 1 -->
+                        <div class="flex gap-4">
+
+                            <div class="w-9 h-9 shrink-0 rounded-full bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center text-cyan-300 font-mono text-sm">
+                                01
+                            </div>
+
+                            <div>
+                                <h4 class="text-white font-semibold mb-1">
+                                    Open the verification channel
+                                </h4>
+
+                                <p class="text-sm text-gray-400 leading-relaxed mb-3">
+                                    Navigate to
+                                    <span class="text-cyan-300 font-semibold">
+                                        Text✅-verification
+                                    </span>
+                                    in the server.
+                                </p>
+
+                                <a
+                                    href="https://discord.com/channels/1358864190877597846/1549858946200895590/1563191299253862471"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="discord-button"
+                                >
+                                    <i class="fa-brands fa-discord"></i>
+                                    Open Verification Link
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                                </a>
+                            </div>
+
+                        </div>
+
+
+                        <!-- Step 2 -->
+                        <div class="flex gap-4">
+
+                            <div class="w-9 h-9 shrink-0 rounded-full bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center text-cyan-300 font-mono text-sm">
+                                02
+                            </div>
+
+                            <div>
+                                <h4 class="text-white font-semibold mb-1">
+                                    Start Verification
+                                </h4>
+
+                                <p class="text-sm text-gray-400 leading-relaxed">
+                                    Click the
+                                    <span class="text-cyan-300 font-semibold">
+                                        Start Verification
+                                    </span>
+                                    button in the verification channel.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <!-- Step 3 -->
+                        <div class="flex gap-4">
+
+                            <div class="w-9 h-9 shrink-0 rounded-full bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center text-cyan-300 font-mono text-sm">
+                                03
+                            </div>
+
+                            <div>
+                                <h4 class="text-white font-semibold mb-1">
+                                    Complete the Cloudflare check
+                                </h4>
+
+                                <p class="text-sm text-gray-400 leading-relaxed">
+                                    You will receive a DM containing a
+                                    website. Complete the Cloudflare
+                                    verification to confirm that you are
+                                    a real person.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <!-- Step 4 -->
+                        <div class="flex gap-4">
+
+                            <div class="w-9 h-9 shrink-0 rounded-full bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center text-cyan-300 font-mono text-sm">
+                                04
+                            </div>
+
+                            <div>
+                                <h4 class="text-white font-semibold mb-1">
+                                    Enter the provided word
+                                </h4>
+
+                                <p class="text-sm text-gray-400 leading-relaxed">
+                                    After completing the website check,
+                                    you will receive another DM containing
+                                    a specific word. Enter that word as
+                                    instructed.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <!-- Step 5 -->
+                        <div class="flex gap-4">
+
+                            <div class="w-9 h-9 shrink-0 rounded-full bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center text-cyan-300 font-mono text-sm">
+                                05
+                            </div>
+
+                            <div>
+                                <h4 class="text-white font-semibold mb-1">
+                                    You're verified!
+                                </h4>
+
+                                <p class="text-sm text-gray-400 leading-relaxed">
+                                    Once verification succeeds, you can
+                                    access the main server content.
+                                    The verification process only needs
+                                    to be completed once.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Verification Problems -->
+                <div class="mt-9 p-5 rounded-xl bg-amber-400/5 border border-amber-400/20">
+
+                    <div class="flex items-center gap-3 mb-2">
+                        <i class="fa-solid fa-triangle-exclamation text-amber-300"></i>
+
+                        <h4 class="font-semibold text-amber-200">
+                            Having verification problems?
+                        </h4>
+                    </div>
+
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        If you enter the wrong word, you can retry the
+                        verification process. If you continue experiencing
+                        problems, contact the owner through Discord.
+                    </p>
+
+                </div>
+
+
+                <p class="text-xs text-gray-500 mt-6">
+                    Already verified? You can ignore these instructions
+                    and enjoy your stay!
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Final Message -->
+        <section class="scroll-fade">
+
+            <div class="glass-card rounded-3xl p-9 md:p-12 text-center">
+
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-heart text-cyan-300 text-2xl"></i>
+                </div>
+
+                <h2 class="text-2xl md:text-3xl font-bold text-white mb-4">
+                    Thank You!
+                </h2>
+
+                <p class="text-gray-400 max-w-2xl mx-auto leading-relaxed">
+                    Thank you for following the rules and enjoy your stay
+                    on The Windows 7 Network 😊
+                </p>
+
+                <a
+                    href="https://discord.com/channels/1358864190877597846"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="discord-button mt-7"
+                >
+                    <i class="fa-brands fa-discord"></i>
+                    Visit The Windows 7 Network
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/80 mt-10">
+
+        <div class="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
+
+            <div class="text-center md:text-left">
+                <p class="text-sm font-semibold text-gray-300">
+                    The Windows 7 Network
+                </p>
+
+                <p class="text-xs text-gray-500 mt-1">
+                    Community Rules & Guidelines
+                </p>
+            </div>
+
+            <p class="text-xs text-gray-600">
+                © 2026 The Windows 7 Network. All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- Scroll Animation -->
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.08
+        });
+
+        document.querySelectorAll('.scroll-fade').forEach((element) => {
+            observer.observe(element);
+        });
+    </script>
+
+</body>
+</html>
