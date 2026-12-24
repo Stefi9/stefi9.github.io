@@ -1,110 +1,59 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stefi9.GitHub.io</title>
-    <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #121212; color: #e0e0e0; padding: 40px; margin: 0; }
-        
-        .header-container { text-align: center; margin-bottom: 40px; border-bottom: 2px solid #222; padding-bottom: 25px; }
-        h1 { font-size: 2.5rem; color: #2196f3; margin: 0 0 10px 0; }
-        p.subtitle { color: #888; margin: 0; }
-        
-        
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; }
-        
-        .social-card { 
-            background: #1e1e1e; 
-            border: 1px solid #333; 
-            border-radius: 12px; 
-            padding: 25px; 
-            text-decoration: none; 
-            color: inherit; 
-            transition: transform 0.2s, border-color 0.2s; 
-            display: flex; 
-            flex-direction: column; 
-            align-items: center;    
-            text-align: center;     
-            justify-content: space-between; 
-        }
-        .social-card:hover { transform: translateY(-5px); border-color: #2196f3; background: #222; }
-        
-        .platform-title { 
-            font-size: 1.5rem; 
-            font-weight: bold; 
-            color: #fff; 
-            margin-bottom: 10px; 
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            gap: 10px; 
-        }
-        .handle { font-size: 0.95rem; color: #aaa; line-height: 1.4; margin-bottom: 20px; flex-grow: 1; font-family: monospace; }
-        
-        .visit-btn { 
-            background: #333; 
-            border: 1px solid #444; 
-            padding: 8px 16px; 
-            border-radius: 6px; 
-            font-weight: bold; 
-            color: #2196f3; 
-            transition: background 0.2s, color 0.2s; 
-            margin-top: 15px;
-            width: max-content;
-        }
-        .social-card:hover .visit-btn { background: #2196f3; color: #121212; border-color: #2196f3; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090f1d">
+  <title>Stefi9.GitHub.io</title>
+  <link rel="stylesheet" href="homepage.css">
 </head>
 <body>
-
-    <div class="header-container">
-        <h1>Stefi9.GitHub.io</h1>
-        <p class="subtitle">This is my GitHub.io website. Here can I do many projects I can't do on my web server.</p>
-    </div>
-
-    <div class="grid">
-        
-        <a href="IST/index.html" target="_blank" class="social-card">
-            <div>
-                <div class="platform-title">IST - Internet Servicing Tool</div>
-                <div class="handle">THE FaOSS program for network based tasks.</div>
-            </div>
-            <div class="visit-btn">Visit Page →</div>
+  <a class="skip" href="#projects">Skip to projects</a>
+  <header class="site-header wrap">
+    <a class="brand" href="./" aria-label="Stefi9 home"><span class="brand-mark">Stefi9</span><span>Stefi9</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#projects">Projects</a>
+      <a href="about-me/index.html">About me <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="welcome">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span> Personal Website</p>
+        <h1 id="welcome">Welcome to Stefi9.GitHub.io<span class="period">.</span></h1>
+        <p class="intro">Here, you can find the main pages of a lot of my projects. Such as IST and Stefi-Bot. If you want to add suggestions, feel free to open an issue on the respective repositories.</p>
+        <a class="primary" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+    <section id="projects" class="projects" aria-labelledby="project-title">
+      <div class="section-head">
+        <div><p class="eyebrow muted">DIRECTORY</p><h2 id="project-title">Explore the hub</h2></div>
+        <span class="count">4 destinations</span>
+      </div>
+      <div class="cards">
+        <a class="card" href="IST/index.html">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 9 3 3-3 3m6 0h4"/></svg></span>
+          <span class="card-text"><span class="card-label">PROJECT</span><strong>IST</strong><span>Internet Servicing Tool</span></span>
+          <span class="arrow" aria-hidden="true">↗</span>
         </a>
-
-        <a href="site/index.html" target="_blank" class="social-card">
-            <div>
-                <div class="platform-title">My Sociales</div>
-                <div class="handle">The place where you can reach me.</div>
-            </div>
-            <div class="visit-btn">Visit Page →</div>
+        <a class="card" href="StefiBot/index.html">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="4"/><path d="M12 8V4m-2 0h4M8 13h1m6 0h1m-6 4h4"/></svg></span>
+          <span class="card-text"><span class="card-label">DOCUMENTATION</span><strong>Stefi-Bot</strong><span>Official site and documentation</span></span>
+          <span class="arrow" aria-hidden="true">↗</span>
         </a>
-
-        <a href="about-me/index.html" target="_blank" class="social-card">
-            <div>
-                <div class="platform-title">About me, Stefi.</div>
-                <div class="handle">Learn more about my background and interests.</div>
-            </div>
-            <div class="visit-btn">Visit Page →</div>
+        <a class="card" href="about-me/index.html">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3.5-8 8-8s8 3 8 8"/></svg></span>
+          <span class="card-text"><span class="card-label">PROFILE</span><strong>About me</strong><span>My background and interests</span></span>
+          <span class="arrow" aria-hidden="true">↗</span>
         </a>
-
-        <a href="StefiBot/index.html" target="_blank" class="social-card">
-            <div>
-                <div class="platform-title">Stefi-Bot</div>
-                <div class="handle">The main, official website for Stefi-Bot, with the documentation and more.</div>
-            </div>
-            <div class="visit-btn">Read Docs</div>
+        <a class="card" href="site/index.html">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 1-8 8H5l1-4a8 8 0 1 1 14-4Z"/><path d="M9 11h6"/></svg></span>
+          <span class="card-text"><span class="card-label">CONTACT</span><strong>My socials</strong><span>Find where to reach me</span></span>
+          <span class="arrow" aria-hidden="true">↗</span>
         </a>
-
-    <div class="social-card" style="cursor: default;">
-        <div>
-            <div class="platform-title">More things coming soon...</div>
-            <div class="handle">More things are going to be added to this GitHub repo soon. So stay tuned.</div>
-        </div>
-    </div>
-
-    </div>
-
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>Copyright © 2026 | Stefi9.github.io All rights reserved.</span><span>More projects coming soon.</span></footer>
 </body>
 </html>

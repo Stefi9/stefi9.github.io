@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth dark">
+<html data-redesign="docs" lang="en" class="scroll-smooth dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -263,12 +263,23 @@
             #overview h1 { font-size:clamp(3rem,15vw,4.7rem) !important; }
         }
         @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto !important; transition-duration:.01ms !important; animation-duration:.01ms !important; } }
-    </style></head>
+    </style>  <link rel="stylesheet" href="../../site-theme.css" data-site-theme>
+  <link rel="stylesheet" href="../../detail-pages.css">
+    <script>
+      // Change this value to update the displayed StefiBot version.
+      const STEFIBOT_VERSION = "v1.12";
+      document.addEventListener("DOMContentLoaded", () => {
+        document.querySelectorAll("[data-sb-version]").forEach(element => {
+          element.textContent = STEFIBOT_VERSION;
+        });
+      });
+    </script>
+</head>
 
 <body class="selection:bg-brand-500 selection:text-white">
 
     <!-- Background -->
-    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden"
+    <div data-page-backdrop class="fixed inset-0 pointer-events-none z-0 overflow-hidden"
          aria-hidden="true">
 
         <div class="absolute -top-40 -left-40 w-96 h-96
@@ -379,7 +390,7 @@
                             rounded-xl px-5 py-3 mb-8 font-mono">
 
                     <span class="text-gray-400">Current version:</span>
-                    v1.12
+                    <span data-sb-version>Loading…</span>
                 </div>
 
                 <div class="flex flex-wrap items-center
@@ -407,6 +418,14 @@
                     </a>
                 </div>
             </div>
+
+            <aside class="page-index" aria-label="Documentation sections">
+              <p class="index-label">IN THIS DOCUMENTATION</p>
+              <a href="#commands"><span>01</span> Commands <b aria-hidden="true">↗</b></a>
+              <a href="#features"><span>02</span> Features <b aria-hidden="true">↗</b></a>
+              <a href="#changelog"><span>03</span> Changelog <b aria-hidden="true">↗</b></a>
+            </aside>
+
         </section>
 
         <!-- Introduction Cards -->
@@ -686,6 +705,35 @@
                             Manages the role system by either adding roles
                             to a user or removing them.
                         </p>
+                    </article>
+                </div>
+                            <h3 class="font-mono text-sm uppercase tracking-wider text-cyan-300 mb-5">
+                    <br>Newly added commands
+                </h3>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
+                    <article class="command-card glass-card rounded-2xl p-6">
+                        <code class="text-cyan-300 font-mono text-lg">/customize-grand_entrance</code>
+                        <p class="text-sm text-gray-400 mt-3">Customize the grand entrance embed for returning Honoured Members, with GIF support.</p>
+                    </article>
+                    <article class="command-card glass-card rounded-2xl p-6">
+                        <code class="text-cyan-300 font-mono text-lg">/reset-grand_entrance</code>
+                        <p class="text-sm text-gray-400 mt-3">Reset the customized grand entrance embed.</p>
+                    </article>
+                    <article class="command-card glass-card rounded-2xl p-6">
+                        <code class="text-cyan-300 font-mono text-lg">/staff-help</code>
+                        <p class="text-sm text-gray-400 mt-3">Send a request for help to members with the configured staff role.</p>
+                    </article>
+                    <article class="command-card glass-card rounded-2xl p-6">
+                        <code class="text-cyan-300 font-mono text-lg">/stefi-help</code>
+                        <p class="text-sm text-gray-400 mt-3">Submit a help request through Stefi-Bot.</p>
+                    </article>
+                    <article class="command-card glass-card rounded-2xl p-6">
+                        <code class="text-cyan-300 font-mono text-lg">/rules</code>
+                        <p class="text-sm text-gray-400 mt-3">Display the community rules embed.</p>
+                    </article>
+                    <article class="command-card glass-card rounded-2xl p-6">
+                        <code class="text-cyan-300 font-mono text-lg">/punishment-table</code>
+                        <p class="text-sm text-gray-400 mt-3">Display the punishment table embed.</p>
                     </article>
                 </div>
             </div>
@@ -1044,7 +1092,7 @@
                                 justify-between gap-4">
 
                         <span class="text-xs text-gray-500 font-mono">
-                            Requested by stefi159019
+                            Changelog
                         </span>
 
                         <span class="text-xs text-gray-500 font-mono">
@@ -1129,6 +1177,5 @@
 
         });
     </script>
-
 </body>
 </html>

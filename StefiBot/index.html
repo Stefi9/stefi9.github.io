@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-directory lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -55,13 +55,24 @@
         }
         .social-card:hover .visit-btn { background: #2196f3; color: #121212; border-color: #2196f3; }
     </style>
+  <link rel="stylesheet" href="../site-theme.css" data-site-theme>
+    <script>
+      // Change this value to update the displayed StefiBot version.
+      const STEFIBOT_VERSION = "v1.12";
+      document.addEventListener("DOMContentLoaded", () => {
+        document.querySelectorAll("[data-sb-version]").forEach(element => {
+          element.textContent = STEFIBOT_VERSION;
+        });
+      });
+    </script>
 </head>
 <body>
 
     <div class="header-container">
+        <a href="../index.html" class="hub-return">← Back to Hub</a>
         <h1>Stefi-Bot & The Windows 7 Network</h1>
         <p class="subtitle">This is the official page for the Stefi-Bot and The Windows 7 Network.</p>
-        <p class="subtitle">Current Stefi-Bot version: <span id="bot-version">Loading…</span></p>
+        <p class="subtitle">Current Stefi-Bot version: <span id="bot-version" data-sb-version>Loading…</span></p>
     </div>
 
     <div class="grid">
@@ -92,29 +103,5 @@
 
 
     </div>
-
-    <script>
-        async function loadBotVersion() {
-            const versionElement = document.getElementById("bot-version");
-
-            try {
-                const response = await fetch(
-                    "https://stefi-bot.apps.bot-hosting.cloud/botVersionText.txt",
-                    { cache: "no-store" }
-                );
-                if (!response.ok) {
-                    throw new Error(`Version request failed: ${response.status}`);
-                }
-
-                const version = (await response.text()).trim();
-                versionElement.textContent = version || "Unavailable";
-            } catch (error) {
-                console.error("Could not load the Stefi-Bot version:", error);
-                versionElement.textContent = "Unavailable";
-            }
-        }
-
-        loadBotVersion();
-    </script>
 </body>
 </html>

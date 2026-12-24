@@ -1,0 +1,179 @@
+/* Profile */
+[data-redesign] { --detail-panel: #111f35; --detail-line: #2b4365; --detail-accent: #9dc5ff; }
+[data-redesign="profile"] #hero,
+[data-redesign="docs"] #overview {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.15fr) minmax(250px, .75fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 72px);
+  width: min(100% - 48px, 1120px);
+  margin: 0 auto;
+  padding: clamp(48px, 7vw, 100px) 0 !important;
+  min-height: 0 !important;
+  text-align: left;
+}
+[data-redesign="profile"] #hero > div,
+[data-redesign="docs"] #overview > div {
+  margin: 0 !important;
+  text-align: left !important;
+  min-width: 0;
+}
+[data-redesign="profile"] #hero h1,
+[data-redesign="docs"] #overview h1 {
+  font-size: clamp(3rem, 7vw, 6.5rem) !important;
+  line-height: 1.02;
+  letter-spacing: -.065em;
+}
+[data-redesign="profile"] #hero p,
+[data-redesign="docs"] #overview p { margin-left: 0 !important; }
+[data-redesign="profile"] #hero .justify-center,
+[data-redesign="docs"] #overview .justify-center { justify-content: flex-start !important; }
+[data-redesign="profile"] #hero > a { display: none; }
+.profile-visual {
+  border: 1px solid #33568a;
+  border-radius: 24px;
+  padding: 22px;
+  background-color: #132846;
+  background-image: linear-gradient(#85b4ff12 1px, transparent 1px), linear-gradient(90deg, #85b4ff12 1px, transparent 1px), radial-gradient(ellipse at center, #204678, transparent 75%);
+  background-size: 24px 24px, 24px 24px, auto;
+  overflow: hidden;
+}
+.profile-visual svg { display: block; width: 100%; }
+.visual-top, .visual-bottom, .index-label {
+  display: flex;
+  justify-content: space-between;
+  color: #a7c7f5;
+  font: 700 .7rem/1.5 "Segoe UI", system-ui, sans-serif;
+  letter-spacing: .13em;
+}
+.visual-bottom { color: #86a6d2; }
+[data-redesign="profile"] main > section:not(#hero) {
+  padding-top: clamp(48px, 7vw, 90px) !important;
+  padding-bottom: clamp(48px, 7vw, 90px) !important;
+}
+[data-redesign="profile"] main > section:not(#hero) h2,
+[data-redesign="docs"] main > section:not(#overview) h2 {
+  letter-spacing: -.045em;
+}
+[data-redesign="profile"] .glass-card,
+[data-redesign="docs"] .glass-card,
+[data-redesign="rules"] .glass-card {
+  background: var(--detail-panel) !important;
+  border-color: var(--detail-line) !important;
+}
+
+/* Documentation and rules section indexes */
+.page-index {
+  background: linear-gradient(145deg, #192f51, #101c30);
+  border: 1px solid #34517a;
+  border-radius: 22px;
+  padding: clamp(20px, 3vw, 32px);
+  text-align: left;
+}
+.page-index .index-label { margin: 0 0 16px !important; }
+.page-index a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 2px;
+  border-top: 1px solid #304767;
+  color: #e5efff;
+  font-weight: 650;
+  text-decoration: none;
+}
+.page-index a span { color: #91baff; font: 600 .8rem/1.4 monospace; }
+.page-index a b { margin-left: auto; color: #91baff; }
+.page-index a:hover { color: #a9ccff; }
+[data-redesign="docs"] #overview { padding-bottom: clamp(40px, 6vw, 80px) !important; }
+[data-redesign="docs"] .command-card { border-left: 3px solid #5489d5 !important; }
+[data-redesign="docs"] #commands,
+[data-redesign="docs"] #features,
+[data-redesign="docs"] #changelog { scroll-margin-top: 90px; }
+
+/* Community rules */
+[data-redesign="rules"] main > section:first-child {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(250px, .7fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+  max-width: none !important;
+  margin: 0 0 64px !important;
+  text-align: left !important;
+  padding: clamp(24px, 4vw, 48px);
+  border-radius: 24px;
+  border: 1px solid #34517a;
+  background: linear-gradient(120deg, #18345c, #101e34);
+}
+[data-redesign="rules"] .rules-intro .justify-center { justify-content: flex-start !important; }
+[data-redesign="rules"] .rules-intro h1 {
+  font-size: clamp(2.7rem, 6vw, 5.5rem) !important;
+  letter-spacing: -.065em;
+  line-height: 1.04;
+}
+[data-redesign="rules"] #rules > .grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+}
+[data-redesign="rules"] #rules article { border-left: 3px solid #5489d5 !important; }
+[data-redesign="rules"] .rule-number {
+  background: #203b61;
+  color: #b6d2ff;
+  border: 1px solid #395c8a;
+}
+[data-redesign="rules"] .section-heading h2 {
+  letter-spacing: -.045em;
+}
+[data-redesign="rules"] main section[id] { scroll-margin-top: 90px; }
+@media (max-width: 760px) {
+  [data-redesign="profile"] #hero,
+  [data-redesign="docs"] #overview,
+  [data-redesign="rules"] main > section:first-child {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-redesign="profile"] #hero,
+  [data-redesign="docs"] #overview { width: calc(100% - 36px); }
+  .profile-visual { max-width: 420px; width: 100%; }
+  [data-redesign="rules"] #rules > .grid { grid-template-columns: minmax(0, 1fr) !important; }
+}
+
+/* Keep the introductions visible while the rest of the page animates. */
+[data-redesign="profile"] #hero > .scroll-fade,
+[data-redesign="docs"] #overview > .scroll-fade,
+[data-redesign="rules"] main > section:first-child {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+/* Windows 7-inspired wallpaper panel */
+.profile-visual {
+  padding: 14px;
+  background: linear-gradient(145deg, #1a3358, #101e34);
+  border: 1px solid #33568a;
+  border-radius: 22px;
+  box-shadow: 0 18px 48px #00000035, inset 0 1px 0 #ffffff12;
+}
+.profile-visual .visual-top { padding: 2px 4px 12px; }
+.profile-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+  border: 1px solid #5276a5;
+  border-radius: 12px;
+}
+.profile-visual .visual-bottom { padding: 12px 4px 2px; }
+
+/* Use the shared site background on all three detail pages. */
+html[data-redesign] body {
+  background-color: var(--site-bg) !important;
+  background-image: var(--site-background-image) !important;
+  background-attachment: fixed !important;
+  background-position: 0 0 !important;
+  background-size: auto !important;
+}
+[data-redesign] [data-page-backdrop],
+[data-redesign="rules"] .background-glow {
+  display: none !important;
+}
