@@ -267,7 +267,7 @@
   <link rel="stylesheet" href="../../detail-pages.css">
     <script>
       // Change this value to update the displayed StefiBot version.
-      const STEFIBOT_VERSION = "v1.12";
+      const STEFIBOT_VERSION = "v1.13";
       document.addEventListener("DOMContentLoaded", () => {
         document.querySelectorAll("[data-sb-version]").forEach(element => {
           element.textContent = STEFIBOT_VERSION;
@@ -784,13 +784,13 @@
                                          rounded-full bg-green-500/10
                                          border border-green-500/20
                                          text-green-300">
-                                Current version: v1.12
+                                Current version: <span data-sb-version></span>
                             </span>
                         </div>
 
                         <p class="text-sm text-gray-400 leading-relaxed">
                             Stefi-Bot introduces role management
-                            functionality in version v1.12.
+                            functionality in version <span data-sb-version></span>.
 
                             This feature expands the bot's ability
                             to support role-related administration
@@ -805,7 +805,7 @@
                             </p>
 
                             <p class="text-sm text-gray-300">
-                                Role management • Stefi-Bot v1.12
+                                Role management • Stefi-Bot <span data-sb-version></span>
                             </p>
                         </div>
                     </article>
@@ -829,7 +829,7 @@
                                          rounded-full bg-cyan-500/10
                                          border border-cyan-500/20
                                          text-cyan-300">
-                                Current version: v1.12
+                                Current version: <span data-sb-version></span>
                             </span>
                         </div>
 
@@ -998,13 +998,61 @@
                     </div>
 
                     <h2 class="text-4xl sm:text-5xl font-bold text-white">
-                        What's new in v1.12
+                        What's new in <span data-sb-version></span>
                     </h2>
 
                     <p class="text-gray-400 mt-4">
                         The latest documented update to Stefi-Bot.
                     </p>
                 </div>
+
+                <article class="glass-card rounded-2xl p-6 sm:p-9 scroll-fade mb-8">
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+                        <div>
+                            <span class="text-xs font-mono uppercase tracking-wider text-cyan-400">Latest Release</span>
+                            <h3 class="text-4xl font-bold text-white mt-2">Stefi-Bot <span data-sb-version></span> (BETA)</h3>
+                        </div>
+                        <span class="px-4 py-2 rounded-full bg-green-500/10 border border-green-500/20 text-green-300 text-sm">Latest version</span>
+                    </div>
+                    <div class="space-y-8">
+                        <div>
+                            <h4 class="text-lg font-bold text-white mb-3">New Features</h4>
+                            <div class="bg-gray-950/50 rounded-xl p-5 border border-gray-800">
+                                <ul class="text-sm text-gray-300 space-y-3 list-disc list-inside">
+                                    <li>Added /rename-user with a 32-character nickname limit.</li>
+                                    <li>Added SStatus as a text version of /status.</li>
+                                    <li>Added paginated help with buttons and up to seven commands per page.</li>
+                                    <li>Added separate help descriptions for the server owner, BitBoy, administrators and other members.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-white mb-3">Improvements</h4>
+                            <div class="bg-gray-950/50 rounded-xl p-5 border border-gray-800">
+                                <ul class="text-sm text-gray-300 space-y-3 list-disc list-inside">
+                                    <li>Redesigned credits with bot information and contribution sections.</li>
+                                    <li>Added command arguments to server action logs.</li>
+                                    <li>Added logging of bot DMs and their attachments to the configured activity log.</li>
+                                    <li>Moved keyword replies and help descriptions into editable configuration files.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-white mb-3">Bug Fixes</h4>
+                            <div class="bg-gray-950/50 rounded-xl p-5 border border-gray-800">
+                                <ul class="text-sm text-gray-300 space-y-3 list-disc list-inside">
+                                    <li>Fixed multiline Grand Entrance settings being lost when saved.</li>
+                                    <li>Fixed case-insensitive keyword matching and matching keywords containing user mentions.</li>
+                                    <li>Fixed an invalid credits embed field argument.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-9 pt-6 border-t border-gray-800 flex flex-wrap items-center justify-between gap-4">
+                        <span class="text-xs text-gray-500 font-mono">Changelog</span>
+                        <span class="text-xs text-gray-500 font-mono">Stefi-Bot <span data-sb-version></span> (BETA)</span>
+                    </div>
+                </article>
 
                 <article class="glass-card rounded-2xl p-6 sm:p-9 scroll-fade">
 
@@ -1014,11 +1062,11 @@
                         <div>
                             <span class="text-xs font-mono uppercase
                                          tracking-wider text-cyan-400">
-                                Latest Release
+                                Previous Release
                             </span>
 
                             <h3 class="text-4xl font-bold text-white mt-2">
-                                Stefi-Bot v1.12
+                                Stefi-Bot <span data-sb-version></span>
                             </h3>
                         </div>
 
@@ -1026,7 +1074,7 @@
                                      bg-green-500/10
                                      border border-green-500/20
                                      text-green-300 text-sm">
-                            Latest version
+                            Previous version
                         </span>
                     </div>
 
@@ -1081,7 +1129,7 @@
                             <div class="bg-gray-950/50 rounded-xl p-5
                                         border border-gray-800">
                                 <p class="text-sm text-gray-300">
-                                    General bug fixes and improvements in v1.12.
+                                    General bug fixes and improvements in <span data-sb-version></span>.
                                 </p>
                             </div>
                         </div>
@@ -1096,7 +1144,7 @@
                         </span>
 
                         <span class="text-xs text-gray-500 font-mono">
-                            Stefi-Bot • v1.12
+                            Stefi-Bot • <span data-sb-version></span>
                         </span>
                     </div>
                 </article>
@@ -1114,7 +1162,7 @@
 
                 <div class="text-center sm:text-left">
                     <p>
-                        Stefi-Bot Documentation • Version v1.12
+                        Stefi-Bot Documentation • Version <span data-sb-version></span>
                     </p>
 
                     <p class="mt-2">
